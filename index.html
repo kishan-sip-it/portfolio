@@ -738,7 +738,6 @@ section{position:relative;z-index:2;padding:var(--section-pad-top) var(--section
 .tech-card:hover{border-color:var(--green);transform:translateY(-4px);box-shadow:0 8px 30px rgba(57,255,133,.15);}
 .tech-card:hover::before{top:0;}
 .tech-icon{font-size:clamp(1.2rem,.9rem + 1.2vw,1.8rem);display:block;margin-bottom:.8rem;}
-.tech-icon img{width:1em;height:1em;display:block;margin:0 auto;}
 .tech-name{
   font-family:'Press Start 2P',monospace;font-size:clamp(.32rem,.28rem + .2vw,.4rem);
   color:var(--white);display:block;margin-bottom:.3rem;
@@ -1965,18 +1964,35 @@ if(statsRow)statsObs.observe(statsRow);
 })();
 </script>
 <script>
-/* Tech stack: show Apple-style emoji images on every device; keep the emoji text if an image fails. */
+/* Show Apple-style emoji images everywhere on the page (all devices); keep the emoji text if an image fails. */
 (function(){
   var base='https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.1.2/img/apple/64/';
-  document.querySelectorAll('.tech-icon').forEach(function(el){
-    var ch=el.textContent.trim(); if(!ch) return;
-    var cps=Array.from(ch).map(function(c){return c.codePointAt(0).toString(16);});
-    var full=cps.join('-'), bare=cps.filter(function(c){return c!=='fe0f';}).join('-');
-    var img=new Image(); img.alt=ch; img.width=64; img.height=64; img.decoding='async';
-    img.onload=function(){ el.textContent=''; el.appendChild(img); };
-    img.onerror=function(){ if(img.src.indexOf(bare+'.png')===-1 && bare!==full){ img.src=base+bare+'.png'; } };
-    img.src=base+full+'.png';
-  });
+  var re=/(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F)(?:\u200D(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F))*/gu;
+  var skip={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,NOSCRIPT:1};
+  if(!document.getElementById('apple-emoji-css')){var st=document.createElement('style');st.id='apple-emoji-css';
+    st.textContent='img.apple-emoji{width:1.1em;height:1.1em;display:inline-block;vertical-align:-.18em;margin:0 .05em;}.tech-icon img.apple-emoji{width:1em;height:1em;display:block;margin:0 auto;}';document.head.appendChild(st);}
+  function swap(node){
+    var text=node.nodeValue; re.lastIndex=0; if(!re.test(text)) return; re.lastIndex=0;
+    var frag=document.createDocumentFragment(), last=0, m;
+    while((m=re.exec(text))){
+      if(m.index>last) frag.appendChild(document.createTextNode(text.slice(last,m.index)));
+      var ch=m[0], cps=Array.from(ch).map(function(c){return c.codePointAt(0).toString(16);});
+      var full=cps.join('-'), bare=cps.filter(function(c){return c!=='fe0f';}).join('-');
+      var img=new Image(); img.className='apple-emoji'; img.alt=ch; img.decoding='async'; img.draggable=false;
+      img.onerror=(function(img,ch,bare){return function(){ if(img.dataset.tried){ img.replaceWith(document.createTextNode(ch)); } else { img.dataset.tried='1'; img.src=base+bare+'.png'; } };})(img,ch,bare);
+      img.src=base+full+'.png'; frag.appendChild(img); last=m.index+ch.length;
+    }
+    if(last<text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+    node.replaceWith(frag);
+  }
+  function walk(root){
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentNode&&!skip[n.parentNode.nodeName]?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+    var list=[],n; while((n=w.nextNode())) list.push(n); list.forEach(swap);
+  }
+  walk(document.body);
+  new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){
+    if(n.nodeType===3){ if(n.parentNode&&!skip[n.parentNode.nodeName]) swap(n); } else if(n.nodeType===1&&!n.classList.contains('apple-emoji')) walk(n);
+  });});}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 <!-- GitHub project sync: data is generated on each Netlify build -->
