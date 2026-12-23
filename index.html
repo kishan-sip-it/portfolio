@@ -5,6 +5,21 @@
 <link rel="icon" type="image/png" href="./km-logo.png?v=2" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>KISHAN MARWADI — Full Stack Developer</title>
+<meta name="description" content="Kishan Marwadi, Full Stack Developer at Groovy Web, Nadiad. Builds web apps and AI tools end to end with React, Next.js, Node.js, Python, FastAPI and PostgreSQL."/>
+<meta name="theme-color" content="#0a0a0a"/>
+<link rel="canonical" href="https://kishan-m.netlify.app/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://kishan-m.netlify.app/"/>
+<meta property="og:title" content="Kishan Marwadi — Full Stack Developer"/>
+<meta property="og:description" content="Full Stack Developer at Groovy Web. Web apps and AI tools: Kindling, AIVOA, UpTrendifyOS and more, all live."/>
+<meta property="og:image" content="https://kishan-m.netlify.app/assets/og.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Kishan Marwadi portfolio: retro pixel-style hero with a terminal and project stats"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Kishan Marwadi — Full Stack Developer"/>
+<meta name="twitter:description" content="Full Stack Developer at Groovy Web. Web apps and AI tools, all live."/>
+<meta name="twitter:image" content="https://kishan-m.netlify.app/assets/og.png"/>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet"/>
 <style>
 :root{
@@ -16,14 +31,14 @@
   --green:#39ff85;
   --green-dim:#1a7a3a;
   --white:#e8e8e8;
-  --grey:#555;
+  --grey:#8a8a8a;
   --border:#1e1e1e;
 
   /* ===== FLUID SCALE — continuously adjusts with viewport, no breakpoint jumps ===== */
   --nav-pad-x:clamp(1rem,4vw,2.5rem);
   --nav-gap:clamp(.8rem,2.5vw,2rem);
   --fs-nav-logo:clamp(.5rem,.35rem + .5vw,.65rem);
-  --fs-nav-link:clamp(.36rem,.28rem + .4vw,.45rem);
+  --fs-nav-link:clamp(.42rem,.32rem + .4vw,.52rem);
   --fs-nav-badge:clamp(.32rem,.25rem + .3vw,.4rem);
 
   --section-pad-x:clamp(1rem,5vw,2.5rem);
@@ -395,7 +410,7 @@ section{position:relative;z-index:2;padding:var(--section-pad-top) var(--section
   font-size:clamp(.9rem,.6rem + 1.4vw,1.3rem);color:var(--green);
   display:block;margin-bottom:.4rem;
 }
-.stat-label{font-size:clamp(.38rem,.3rem + .3vw,.55rem);color:var(--grey);letter-spacing:.15em;}
+.stat-label{font-size:clamp(.5rem,.42rem + .25vw,.62rem);color:#a8a8a8;letter-spacing:.15em;}
 
 /* ===== MINECRAFT CHARACTER ===== */
 .mc-stage{
@@ -579,6 +594,25 @@ section{position:relative;z-index:2;padding:var(--section-pad-top) var(--section
 .mc-block.diamond{background:#00e5ff;}
 
 /* Status badge */
+.hero-now{
+  margin-top:2rem;max-width:540px;position:relative;
+  background:#0d0d0d;border:1px solid var(--border);
+  padding:1.1rem 1.2rem 1.2rem 1.4rem;
+  box-shadow:0 0 24px rgba(255,45,120,.06);
+}
+.hero-now::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--pink);}
+.hero-now-label{font-family:'Press Start 2P',monospace;font-size:clamp(.4rem,.34rem + .2vw,.48rem);color:var(--pink);letter-spacing:.2em;margin-bottom:.7rem;}
+.hero-now-role{font-family:'Share Tech Mono',monospace;font-size:clamp(.9rem,.82rem + .3vw,1.05rem);color:var(--white);}
+.hero-now-role strong{color:var(--green);font-weight:400;}
+.hero-now-meta{font-family:'Share Tech Mono',monospace;font-size:.8rem;color:var(--grey);margin-top:.3rem;line-height:1.6;}
+.hero-builds-label{font-family:'Press Start 2P',monospace;font-size:clamp(.4rem,.34rem + .2vw,.48rem);color:var(--grey);letter-spacing:.2em;margin:1.3rem 0 .7rem;}
+.hero-builds{display:flex;flex-wrap:wrap;gap:.6rem;}
+.hero-build{
+  font-family:'Press Start 2P',monospace;font-size:clamp(.42rem,.36rem + .2vw,.5rem);
+  color:var(--green);border:1px solid var(--green-dim);background:#0a0a0a;
+  padding:.6rem .75rem;text-decoration:none;cursor:none;transition:all .2s;
+}
+.hero-build:hover,.hero-build:focus-visible{background:var(--green);color:var(--black);box-shadow:0 0 14px rgba(57,255,133,.25);}
 .status-badge{
   display:inline-flex;align-items:center;gap:.5rem;
   font-family:'Press Start 2P',monospace;font-size:clamp(.35rem,.3rem + .2vw,.4rem);
@@ -1174,6 +1208,17 @@ footer span{font-family:'Press Start 2P',monospace;font-size:clamp(.28rem,.24rem
       <div class="status-dot"></div>
       STATUS: ONLINE — Nadiad, Gujarat
     </div>
+    <div class="hero-now">
+      <div class="hero-now-label">▶ NOW</div>
+      <div class="hero-now-role">Full Stack Developer @ <strong>Groovy Web</strong></div>
+      <div class="hero-now-meta">Since Sep 2026 · building AI-first web apps: LLM routing, RAG and tool-calling agents</div>
+      <div class="hero-builds-label">FEATURED BUILDS — LIVE</div>
+      <div class="hero-builds">
+        <a class="hero-build" href="https://kindling-delta.vercel.app/" target="_blank" rel="noopener noreferrer">KINDLING ↗</a>
+        <a class="hero-build" href="https://aivoa-livid.vercel.app/" target="_blank" rel="noopener noreferrer">AIVOA ↗</a>
+        <a class="hero-build" href="https://uptrendify-os.vercel.app/" target="_blank" rel="noopener noreferrer">UPTRENDIFY OS ↗</a>
+      </div>
+    </div>
   </div>
 
   <div class="hero-right reveal-right">
@@ -1312,7 +1357,7 @@ footer span{font-family:'Press Start 2P',monospace;font-size:clamp(.28rem,.24rem
       <div class="about-body">
         <p>Hey. I'm <strong>Kishan</strong> — a BCA graduate and <strong>Full Stack Developer</strong> with hands-on experience in full-stack development, AI-powered applications, and database design.</p>
         <p>I work across <strong>Python, PHP, Java, C/C++, JavaScript, C#, and SQL</strong> — building everything from REST APIs to relational schemas. My capstone project <strong>Samaaroh</strong> — a wedding planning platform — reflects my ability to architect a complete system end-to-end, from RBAC to secure payments.</p>
-        <p>I recently built <strong>AIVOA</strong>, an AI-powered complaint management system using <strong>LangGraph and FastAPI</strong>, and I currently work as an <strong>AI Data Annotator at Handshake AI</strong>, crafting research-intensive prompts and multi-hop verification workflows. I take the craft seriously — when I'm not building, I'm reading docs or figuring out <span class="highlight-phrase">where the real learning happens</span>.</p>
+        <p>I recently built <strong>AIVOA</strong>, an AI-powered complaint management system using <strong>LangGraph and FastAPI</strong>, and I now work as a <strong>Full Stack Developer at Groovy Web</strong> in Nadiad, building AI-first web apps: multi-provider LLM routing, RAG with citations and tool-calling agents. I take the craft seriously — when I'm not building, I'm reading docs or figuring out <span class="highlight-phrase">where the real learning happens</span>.</p>
       </div>
       <div style="margin-top:1.5rem;font-family:'Press Start 2P',monospace;font-size:.4rem;color:var(--grey);">// CURRENT STACK</div>
       <div class="stack-chips stagger">
@@ -1433,8 +1478,8 @@ footer span{font-family:'Press Start 2P',monospace;font-size:clamp(.28rem,.24rem
         <div class="proj-tag tag-react">React.js</div>
       </div>
       <div class="proj-links">
-        <a href="https://github.com/kishan-sip-it" target="_blank" class="proj-link"><span class="pl-icon">🐙</span>GITHUB</a>
-        <a href="#" target="_blank" class="proj-link live"><span class="pl-icon">🔗</span>LIVE DEMO</a>
+        <a href="https://github.com/kishan-sip-it/AIVOA" target="_blank" class="proj-link"><span class="pl-icon">🐙</span>GITHUB</a>
+        <a href="https://aivoa-livid.vercel.app/" target="_blank" class="proj-link live"><span class="pl-icon">🔗</span>LIVE DEMO</a>
       </div>
     </div>
 
@@ -1457,8 +1502,8 @@ footer span{font-family:'Press Start 2P',monospace;font-size:clamp(.28rem,.24rem
         <div class="proj-tag tag-bcrypt">bcrypt</div>
       </div>
       <div class="proj-links">
-        <a href="https://github.com/kishan-sip-it" target="_blank" class="proj-link"><span class="pl-icon">🐙</span>GITHUB</a>
-        <a href="https://samaaroh-uron.onrender.com/" class="proj-link live"><span class="pl-icon">🔗</span>LIVE DEMO</a>
+        <a href="https://github.com/kishan-sip-it/samaaroh_file" target="_blank" class="proj-link"><span class="pl-icon">🐙</span>GITHUB</a>
+        <a href="https://samaaroh.freehosting.dev/" target="_blank" class="proj-link live"><span class="pl-icon">🔗</span>LIVE DEMO</a>
       </div>
     </div>
 
@@ -1480,8 +1525,7 @@ footer span{font-family:'Press Start 2P',monospace;font-size:clamp(.28rem,.24rem
         <div class="proj-tag tag-dsa">DSA</div>
       </div>
       <div class="proj-links">
-        <a href="https://github.com/kishan-sip-it" target="_blank" class="proj-link"><span class="pl-icon">🐙</span>GITHUB</a>
-        <a href="https://pypi.org/account/login/?next=https%3A%2F%2Fpypi.org%2F" class="proj-link live"><span class="pl-icon">📦</span>PyPI</a>
+        <a href="https://github.com/kishan-sip-it/Pyforge" target="_blank" class="proj-link"><span class="pl-icon">🐙</span>GITHUB</a>
       </div>
     </div>
 
@@ -1504,8 +1548,8 @@ footer span{font-family:'Press Start 2P',monospace;font-size:clamp(.28rem,.24rem
         <div class="proj-tag tag-redux">Redux Toolkit</div>
       </div>
       <div class="proj-links">
-        <a href="https://github.com/kishan-sip-it" target="_blank" class="proj-link"><span class="pl-icon">🐙</span>GITHUB</a>
-        <a href="https://kindling1.netlify.app/" target="_blank" class="proj-link live"><span class="pl-icon">🔗</span>LIVE DEMO</a>
+        <a href="https://github.com/kishan-sip-it/kindling" target="_blank" class="proj-link"><span class="pl-icon">🐙</span>GITHUB</a>
+        <a href="https://kindling-delta.vercel.app/" target="_blank" class="proj-link live"><span class="pl-icon">🔗</span>LIVE DEMO</a>
       </div>
     </div>
 
@@ -1529,7 +1573,7 @@ footer span{font-family:'Press Start 2P',monospace;font-size:clamp(.28rem,.24rem
       </div>
       <div class="proj-links">
         <a href="https://github.com/kishan-sip-it/LPFinder" target="_blank" class="proj-link"><span class="pl-icon">🐙</span>GITHUB</a>
-        <a href="https://lpfinder.onrender.com/" target="_blank" class="proj-link live"><span class="pl-icon">🔗</span>LIVE DEMO</a>
+        <a href="https://lpfinder-flame.vercel.app/" target="_blank" class="proj-link live"><span class="pl-icon">🔗</span>LIVE DEMO</a>
       </div>
     </div>
 
@@ -1546,13 +1590,14 @@ footer span{font-family:'Press Start 2P',monospace;font-size:clamp(.28rem,.24rem
 
   <div class="exp-timeline">
     <div class="exp-item reveal">
-      <div class="exp-role">AI Data Annotator</div>
-      <div class="exp-company">Handshake AI (Project Seal India)</div>
-      <div class="exp-period">Jun 2026 — Present | Remote</div>
+      <div class="exp-role">Full Stack Developer</div>
+      <div class="exp-company">Groovy Web</div>
+      <div class="exp-period">Sep 2026 — Present | Nadiad, Gujarat</div>
       <ul class="exp-bullets">
-        <li>Craft complex, research-intensive prompts to identify and document AI model failures in web search tasks</li>
-        <li>Develop multi-hop verification workflows using 3+ authoritative sources to ensure factual accuracy</li>
-        <li>Create detailed "Golden Trajectories" documenting step-by-step research methodologies for reproducible fact-verification</li>
+        <li>Completed Groovy Web's 30-day AI-first engineer programme and shipped 3 mini-projects to Vercel</li>
+        <li>Built multi-provider LLM routing (Anthropic, OpenAI, Gemini, Groq) with streaming responses and automatic fallback</li>
+        <li>Built a document Q&amp;A app with page-aware retrieval (RAG) that cites the exact page and passage for each answer</li>
+        <li>Built a tool-calling agent with server-side tools and Supabase persistence, plus a React + Node + PostgreSQL CRUD app with search and export</li>
       </ul>
     </div>
   </div>
@@ -1575,31 +1620,31 @@ footer span{font-family:'Press Start 2P',monospace;font-size:clamp(.28rem,.24rem
       <span style="color:var(--pink)">—</span> CERTIFICATIONS
     </div>
     <div class="cert-grid stagger reveal">
-      <a href="#" target="_blank" class="cert-card" title="Add your certificate URL here">
+      <a href="https://www.hackerrank.com/certificates/a3fc71d0c2bf" target="_blank" rel="noopener noreferrer" class="cert-card" title="View certificate on HackerRank">
         <div class="cert-platform">🏆 HackerRank</div>
         <div class="cert-name">Software Engineer<br>(Role Certified)</div>
       </a>
-      <a href="#" target="_blank" class="cert-card" title="Add your certificate URL here">
+      <a href="https://www.hackerrank.com/certificates/5f8ce4f83200" target="_blank" rel="noopener noreferrer" class="cert-card" title="View certificate on HackerRank">
         <div class="cert-platform">🏆 HackerRank</div>
         <div class="cert-name">Problem Solving<br>(Intermediate)</div>
       </a>
-      <a href="#" target="_blank" class="cert-card" title="Add your certificate URL here">
+      <a href="https://www.hackerrank.com/certificates/6a6421d17bf8" target="_blank" rel="noopener noreferrer" class="cert-card" title="View certificate on HackerRank">
         <div class="cert-platform">🏆 HackerRank</div>
         <div class="cert-name">JavaScript<br>(Intermediate)</div>
       </a>
-      <a href="#" target="_blank" class="cert-card" title="Add your certificate URL here">
+      <a href="https://www.hackerrank.com/certificates/7590147ac561" target="_blank" rel="noopener noreferrer" class="cert-card" title="View certificate on HackerRank">
         <div class="cert-platform">🏆 HackerRank</div>
         <div class="cert-name">SQL<br>(Advanced)</div>
       </a>
-      <a href="#" target="_blank" class="cert-card" title="Add your certificate URL here">
+      <div class="cert-card">
         <div class="cert-platform">🏆 HackerRank</div>
         <div class="cert-name">SQL<br>(Basic)</div>
-      </a>
-      <a href="#" target="_blank" class="cert-card" title="Add your certificate URL here">
+      </div>
+      <a href="https://www.hackerrank.com/certificates/e0b6b53890b0" target="_blank" rel="noopener noreferrer" class="cert-card" title="View certificate on HackerRank">
         <div class="cert-platform">🏆 HackerRank</div>
         <div class="cert-name">CSS<br>(Basic)</div>
       </a>
-      <a href="#" target="_blank" class="cert-card" title="Add your certificate URL here">
+      <a href="https://www.hackerrank.com/certificates/78ede19b9530" target="_blank" rel="noopener noreferrer" class="cert-card" title="View certificate on HackerRank">
         <div class="cert-platform">🏆 HackerRank</div>
         <div class="cert-name">Python<br>(Basic)</div>
       </a>
@@ -1918,5 +1963,8 @@ if(statsRow)statsObs.observe(statsRow);
   }, 220);
 })();
 </script>
-<!-- GitHub project sync -->\n<script src="./github-projects.js"></script>\n</body>
+<!-- GitHub project sync: data is generated on each Netlify build -->
+<script src="./github-projects-data.js"></script>
+<script src="./github-projects.js"></script>
+</body>
 </html>

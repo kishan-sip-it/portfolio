@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Kishan Marwadi — Résumé</title>
+<!-- Source for kishan.pdf. Rebuild the PDF after editing (see README). -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+@page{size:Letter;margin:0;}
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{--teal:#1fae86;--teal-dark:#137a5d;--ink:#1d2327;--muted:#4b5560;--rule:#cfd8d4;}
+html,body{width:8.5in;height:11in;overflow:hidden;}
+body{font-family:'Inter',Arial,sans-serif;color:var(--ink);font-size:8.4pt;line-height:1.36;
+  display:grid;grid-template-columns:2.55in 1fr;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+a{color:inherit;text-decoration:none;}
+
+/* Sidebar */
+aside{background:var(--teal);color:#fff;padding:.42in .26in .3in .3in;}
+aside h2{font-size:9.6pt;font-weight:700;letter-spacing:.32em;margin:0 0 .07in;padding-bottom:.04in;border-bottom:1px solid rgba(255,255,255,.45);}
+aside section+section{margin-top:.2in;}
+.contact li{list-style:none;display:flex;flex-direction:column;margin-bottom:.05in;}
+.contact .k{font-size:7pt;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.85;}
+.edu-deg{font-weight:700;font-size:9pt;}
+.edu-meta{opacity:.95;margin-top:.02in;}
+.skill{margin-bottom:.07in;}
+.skill b{display:block;font-weight:700;margin-bottom:.01in;}
+.certs li{list-style:none;margin-bottom:.03in;}
+.certs a{text-decoration:underline;text-underline-offset:1.5px;}
+
+/* Main */
+main{padding:.36in .36in .26in .3in;}
+.name{font-size:25pt;font-weight:700;letter-spacing:.01em;line-height:1;color:var(--teal);}
+.name span{font-weight:400;}
+.title{font-size:9.5pt;letter-spacing:.38em;color:var(--muted);margin-top:.06in;}
+main h2{font-size:10pt;font-weight:700;letter-spacing:.34em;color:var(--teal);margin:.14in 0 .05in;padding-bottom:.03in;border-bottom:1px solid var(--rule);}
+.summary{color:var(--ink);}
+.item+.item{margin-top:.09in;}
+.item-head{display:flex;justify-content:space-between;align-items:baseline;gap:.1in;}
+.item-title{font-weight:700;font-size:9.2pt;}
+.item-title .sub{font-weight:500;color:var(--muted);}
+.item-when{color:var(--teal-dark);font-weight:500;white-space:nowrap;}
+.item-links{font-size:7.8pt;color:var(--teal-dark);margin-top:.01in;}
+.item-links a{text-decoration:underline;text-underline-offset:1.5px;}
+ul.b{margin:.03in 0 0 .15in;}
+ul.b li{margin-bottom:.015in;}
+.stack{font-size:7.9pt;color:var(--muted);margin-top:.02in;}
+.stack b{color:var(--teal-dark);font-weight:600;}
+</style>
+</head>
+<body>
+<aside>
+  <section>
+    <h2>CONTACT</h2>
+    <ul class="contact">
+      <li><span class="k">Phone</span><a href="tel:+919664570390">+91 96645 70390</a></li>
+      <li><span class="k">Email</span><a href="mailto:kishan.18mm19@gmail.com">kishan.18mm19@gmail.com</a></li>
+      <li><span class="k">Portfolio</span><a href="https://kishan-m.netlify.app/">kishan-m.netlify.app</a></li>
+      <li><span class="k">GitHub</span><a href="https://github.com/kishan-sip-it">github.com/kishan-sip-it</a></li>
+      <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/kishan-m1211/">linkedin.com/in/kishan-m1211</a></li>
+      <li><span class="k">Location</span>Nadiad, Gujarat</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>EDUCATION</h2>
+    <div class="edu-deg">Bachelor of Computer Applications</div>
+    <div class="edu-meta">AI MAM University · 2026</div>
+    <div class="edu-meta">CGPA 8.2 / 10</div>
+  </section>
+
+  <section>
+    <h2>SKILLS</h2>
+    <div class="skill"><b>Languages</b>TypeScript, JavaScript, Python, PHP, C#, Java, C/C++, SQL</div>
+    <div class="skill"><b>Frontend</b>React, Next.js, Vite, Tailwind CSS, HTML5, CSS3, React Native</div>
+    <div class="skill"><b>Backend &amp; Databases</b>Node.js, FastAPI, ASP.NET Core, PostgreSQL, MySQL, SQLAlchemy, Drizzle ORM, Supabase</div>
+    <div class="skill"><b>AI &amp; LLMs</b>LangGraph, RAG with citations, tool-calling agents, OpenAI, Anthropic, Gemini and Groq APIs, prompt engineering</div>
+    <div class="skill"><b>DevOps &amp; Testing</b>Git, GitHub Actions, Vercel, Docker, Jenkins, Playwright, Vitest</div>
+    <div class="skill"><b>Concepts</b>REST APIs, RBAC, JWT auth, database design, OOP, SDLC</div>
+    <div class="skill"><b>Soft skills</b>Team leadership, technical support</div>
+  </section>
+
+  <section>
+    <h2>CERTIFICATIONS</h2>
+    <div style="font-weight:700;margin-bottom:.04in;">HackerRank</div>
+    <ul class="certs">
+      <li><a href="https://www.hackerrank.com/certificates/a3fc71d0c2bf">Software Engineer (Role)</a></li>
+      <li><a href="https://www.hackerrank.com/certificates/5f8ce4f83200">Problem Solving (Intermediate)</a></li>
+      <li><a href="https://www.hackerrank.com/certificates/6a6421d17bf8">JavaScript (Intermediate)</a></li>
+      <li><a href="https://www.hackerrank.com/certificates/7590147ac561">SQL (Advanced)</a> &amp; SQL (Basic)</li>
+      <li><a href="https://www.hackerrank.com/certificates/e0b6b53890b0">CSS (Basic)</a> &amp; <a href="https://www.hackerrank.com/certificates/78ede19b9530">Python (Basic)</a></li>
+    </ul>
+  </section>
+</aside>
+
+<main>
+  <div class="name">KISHAN <span>MARWADI</span></div>
+  <div class="title">FULL STACK DEVELOPER</div>
+
+  <h2>SUMMARY</h2>
+  <p class="summary">Full Stack Developer at Groovy Web, Nadiad, building AI-first web applications end to end with React, Next.js, Node.js, Python and PostgreSQL. I have shipped live products including Kindling (a sales desk for small teams), AIVOA (AI complaint triage with LangGraph and FastAPI) and UpTrendifyOS (an AI marketing workspace). BCA graduate, CGPA 8.2.</p>
+
+  <h2>EXPERIENCE</h2>
+  <div class="item">
+    <div class="item-head">
+      <div class="item-title">Full Stack Developer <span class="sub">| Groovy Web</span></div>
+      <div class="item-when">Sep 2026 – Present | Nadiad, Gujarat</div>
+    </div>
+    <ul class="b">
+      <li>Completed the 30-day AI-first engineer programme and shipped 3 mini-projects to Vercel.</li>
+      <li>Built multi-provider LLM routing (Anthropic, OpenAI, Gemini, Groq) with streaming responses and automatic fallback.</li>
+      <li>Built a document Q&amp;A app with page-aware retrieval (RAG) that cites the exact page and passage for each answer.</li>
+      <li>Built a tool-calling agent with server-side tools and Supabase persistence, and a React + Node + PostgreSQL CRUD app with search and export.</li>
+    </ul>
+  </div>
+
+  <h2>PROJECTS</h2>
+  <div class="item">
+    <div class="item-head">
+      <div class="item-title">Kindling <span class="sub">| Sales desk for small teams</span></div>
+      <div class="item-when">Aug 2026 – Dec 2026</div>
+    </div>
+    <div class="item-links"><a href="https://kindling-delta.vercel.app/">Live demo</a> · <a href="https://github.com/kishan-sip-it/kindling">GitHub</a></div>
+    <ul class="b">
+      <li>Lead capture from a public form, a Today screen for follow-ups, and a drag-and-drop pipeline board with team roles.</li>
+      <li>One-click demo: each visitor gets a private sandbox workspace with sample data that resets after 24 hours.</li>
+    </ul>
+    <div class="stack"><b>Stack:</b> React, TypeScript, TanStack Query, FastAPI, SQLAlchemy, PostgreSQL (Neon), Playwright, Vercel</div>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <div class="item-title">AIVOA <span class="sub">| AI-powered complaint management</span></div>
+      <div class="item-when">Jul 2026</div>
+    </div>
+    <div class="item-links"><a href="https://aivoa-livid.vercel.app/">Live demo</a> · <a href="https://github.com/kishan-sip-it/AIVOA">GitHub</a></div>
+    <ul class="b">
+      <li>LangGraph agent extracts complaint details from raw emails, call notes or documents and routes them for review.</li>
+      <li>Duplicate detection in PostgreSQL keeps the QMS ledger clean; LLM content-safety errors are handled without downtime.</li>
+    </ul>
+    <div class="stack"><b>Stack:</b> Python, FastAPI, LangGraph, PostgreSQL, React, REST APIs</div>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <div class="item-title">UpTrendifyOS <span class="sub">| AI marketing workspace for agencies</span></div>
+      <div class="item-when">Sep 2026 – Oct 2026</div>
+    </div>
+    <div class="item-links"><a href="https://uptrendify-os.vercel.app/">Live demo</a> · <a href="https://github.com/kishan-sip-it/uptrendify-os">GitHub</a></div>
+    <ul class="b">
+      <li>Multi-brand workspace: research a brand's website and competitors, then generate, review and publish SEO content.</li>
+      <li>Multi-tenant Supabase schema with row-level security isolating each agency's data.</li>
+    </ul>
+    <div class="stack"><b>Stack:</b> Next.js 16, TypeScript, Supabase (PostgreSQL, RLS), Zod, Vitest</div>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <div class="item-title">LPFinder <span class="sub">| Missing-person reporting platform</span></div>
+      <div class="item-when">Apr 2026 – May 2026</div>
+    </div>
+    <div class="item-links"><a href="https://lpfinder-flame.vercel.app/">Live demo</a> · <a href="https://github.com/kishan-sip-it/LPFinder">GitHub</a></div>
+    <ul class="b">
+      <li>Role-based access (Finder, Reporter, Admin) with server-side authorization and HTTP-only JWT cookies.</li>
+      <li>Normalized PostgreSQL schema with Drizzle ORM; deployed on Vercel with a Supabase-hosted database.</li>
+    </ul>
+    <div class="stack"><b>Stack:</b> Next.js 16, TypeScript, Tailwind CSS, PostgreSQL, Drizzle ORM</div>
+  </div>
+
+  <div class="item">
+    <div class="item-head">
+      <div class="item-title">Samaaroh <span class="sub">| Wedding planning platform</span></div>
+      <div class="item-when">Dec 2025 – Mar 2026</div>
+    </div>
+    <div class="item-links"><a href="https://samaaroh.freehosting.dev/">Live demo</a> · <a href="https://github.com/kishan-sip-it/samaaroh_file">GitHub</a></div>
+    <ul class="b">
+      <li>B2C marketplace with a normalized 6-table database and role-based access for couples, providers and admins.</li>
+      <li>12-hour booking workflow with a 30% advance payment to prevent vendor scams; bcrypt logins and secure sessions.</li>
+    </ul>
+    <div class="stack"><b>Stack:</b> PHP, MySQL, Tailwind CSS, JavaScript</div>
+  </div>
+</main>
+</body>
+</html>

@@ -4,12 +4,30 @@
   const OWNER = 'kishan-sip-it';
   const PORTFOLIO_REPO = 'portfolio';
 
+  // Live links come from each repo's GitHub "homepage" field.
+  // These overrides only cover repos whose homepage is missing or out of date.
   const LIVE_URLS = {
-    lpfinder: 'https://lpfinder.onrender.com/',
-    kindling: 'https://kindling1.netlify.app/',
-    aivoa: 'https://aivoa1.netlify.app/',
-    samaaroh_file: 'https://samaaroh-uron.onrender.com/'
+    samaaroh_file: 'https://samaaroh.freehosting.dev/'
   };
+
+  // Not projects: the GitHub profile README and this portfolio itself.
+  const HIDDEN = new Set([OWNER.toLowerCase(), PORTFOLIO_REPO]);
+
+  // Strongest work first; everything else follows by last push.
+  const FEATURED = ['kindling', 'aivoa', 'uptrendify-os', 'aria_inter_ai', 'lpfinder', 'samaaroh_file'];
+
+  // Screenshots taken from each live demo (assets/projects/<repo>.jpg).
+  const SHOTS = new Set(['kindling', 'aivoa', 'uptrendify-os', 'aria_inter_ai', 'lpfinder',
+    'samaaroh_file', 'wavelength', 'taskflow', 'product-catelog']);
+
+  function isShown(repo) {
+    return !repo.private && !repo.archived && !repo.fork && !HIDDEN.has(repo.name.toLowerCase());
+  }
+
+  function rank(repo) {
+    const i = FEATURED.indexOf(repo.name.toLowerCase());
+    return i === -1 ? FEATURED.length : i;
+  }
 
   const TAG_CLASS = {
     python: 'tag-python', php: 'tag-php', javascript: 'tag-react',
@@ -28,8 +46,22 @@
       .replaceAll('"', '&quot;').replaceAll("'", '&#039;');
   }
 
+  // Repo names that read badly when prettified automatically.
+  const DISPLAY_NAMES = {
+    'uptrendify-os': 'UpTrendifyOS',
+    aria_inter_ai: 'Aria',
+    samaaroh_file: 'Samaaroh',
+    'groovy-ai-first-engineer': 'Groovy AI-First',
+    taskflow: 'TaskFlow',
+    'taskflow-dotnet': 'TaskFlow .NET',
+    'product-catelog': 'Product Catalog',
+    lpfinder: 'LPFinder',
+    aivoa: 'AIVOA'
+  };
+
   function prettyName(name) {
-    return name.replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+    return DISPLAY_NAMES[name.toLowerCase()]
+      || name.replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
   }
 
   function category(repo) {
@@ -41,13 +73,11 @@
     return 'GITHUB PROJECT';
   }
 
-  function tagline(repo) {
+  function splitDescription(repo) {
     const description = (repo.description || '').trim();
-    if (description) {
-      const firstSentence = description.split(/[.!?](?:\s|$)/)[0].trim();
-      return firstSentence.length > 58 ? `${firstSentence.slice(0, 55)}...` : firstSentence;
-    }
-    return repo.language ? `${repo.language} • GITHUB PROJECT` : 'GITHUB PROJECT';
+    const match = description.match(/^(.+?[.!?])\s+(.+)$/s);
+    if (match && match[1].length <= 60) return { tagline: match[1].replace(/[.!?]$/, ''), body: match[2] };
+    return { tagline: repo.language ? `${repo.language} project` : 'GitHub project', body: description };
   }
 
   function tagClass(tag) {
@@ -56,24 +86,31 @@
   }
 
   function renderCard(repo, index) {
-    const liveUrl = LIVE_URLS[repo.name.toLowerCase()] || repo.homepage || '';
+    const key = repo.name.toLowerCase();
+    const liveUrl = LIVE_URLS[key] || repo.homepage || '';
+    const { tagline, body } = splitDescription(repo);
+    const shot = SHOTS.has(key)
+      ? `<a class="proj-shot" href="${escapeHtml(liveUrl || repo.html_url)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="./assets/projects/${escapeHtml(key)}.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async"></a>`
+      : '';
     const repoLanguages = repo.githubLanguages || [];
     const repoTopics = (repo.topics || []).map(topic => String(topic).toLowerCase());
     const repoTags = [...new Set([...repoLanguages, ...repoTopics])].slice(0, 8);
-    const updated = repo.updated_at
-      ? new Date(repo.updated_at).toLocaleDateString(undefined, { year: 'numeric', month: 'short' })
+    const lastPush = repo.pushed_at || repo.updated_at;
+    const updated = lastPush
+      ? new Date(lastPush).toLocaleDateString(undefined, { year: 'numeric', month: 'short' })
       : '';
     const stats = `${repo.stargazers_count || 0}★ · ${repo.forks_count || 0} forks`;
 
     return `
       <div class="proj-card github-project reveal" style="--proj-color:${index % 2 ? '#ff2d78' : '#a855f7'};">
+        ${shot}
         <div class="proj-head">
           <div class="proj-category">${escapeHtml(category(repo))}</div>
           <div class="proj-num">#${String(index + 1).padStart(3, '0')}</div>
         </div>
         <div class="proj-name">${escapeHtml(prettyName(repo.name))}</div>
-        <div class="proj-tagline">${escapeHtml(tagline(repo))}</div>
-        <p class="proj-desc">${escapeHtml(repo.description || 'Public GitHub repository with source code and ongoing development.')}</p>
+        <div class="proj-tagline">${escapeHtml(tagline)}</div>
+        <p class="proj-desc">${escapeHtml(body || 'Source code and notes are on GitHub.')}</p>
         <div class="proj-tags">
           ${repoTags.map(tag => `<div class="proj-tag ${tagClass(tag)}">${escapeHtml(tag)}</div>`).join('')}
         </div>
@@ -109,26 +146,6 @@
     number._githubCountTimer = setInterval(() => {
       if (number.textContent !== expected) number.textContent = expected;
     }, 100);
-  }
-
-  function replaceLegacySamaarohLinks() {
-    const current = 'https://samaaroh-uron.onrender.com/';
-    const legacy = [
-      'http://samaaroh.freehosting.dev/',
-      'https://samaaroh.freehosting.dev/',
-      'http://samaaroh.freehosting.dev',
-      'https://samaaroh.freehosting.dev'
-    ];
-
-    document.querySelectorAll('a[href]').forEach(anchor => {
-      const href = anchor.getAttribute('href');
-      if (!href) return;
-      if (legacy.includes(href.trim())) {
-        anchor.setAttribute('href', current);
-        anchor.setAttribute('target', '_blank');
-        anchor.setAttribute('rel', 'noopener noreferrer');
-      }
-    });
   }
 
   function installCarousel(grid, cards) {
@@ -176,6 +193,10 @@
     const style = document.createElement('style');
     style.id = 'github-project-styles';
     style.textContent = `
+      .proj-shot{display:block;margin:calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) 1.2rem;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--proj-color);background:#0d0d0d;}
+      .proj-shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .4s ease;}
+      .proj-card:hover .proj-shot img{transform:scale(1.03);}
+      @media (prefers-reduced-motion:reduce){.proj-card:hover .proj-shot img{transform:none;}}
       .github-project-nav{display:flex;align-items:center;justify-content:center;gap:1rem;margin:-1rem 0 1.5rem;}
       .github-project-arrow{font-family:'Press Start 2P',monospace;font-size:.75rem;line-height:1;border:1px solid var(--green);color:var(--green);background:#0d0d0d;padding:.65rem .8rem;cursor:pointer;transition:all .2s;}
       .github-project-arrow:hover:not(:disabled){background:var(--green);color:var(--black);box-shadow:0 0 14px rgba(57,255,133,.25);}
@@ -219,24 +240,22 @@
     if (!grid) return;
 
     try {
-      replaceLegacySamaarohLinks();
-
       let repos = Array.isArray(window.__GITHUB_PROJECTS__) ? window.__GITHUB_PROJECTS__ : null;
       if (!repos) repos = await fetchLiveFallback();
 
-      // All public, non-archived repositories are included in both the
-      // counter and the project carousel. Private repositories never enter it.
-      const publicRepos = repos.filter(repo => !repo.private && !repo.archived);
-      syncProjectStatCount(publicRepos.length);
-
-      const projects = publicRepos
-        .slice()
-        .sort((a, b) => new Date(b.pushed_at || b.updated_at) - new Date(a.pushed_at || a.updated_at));
+      // Public, non-archived, non-fork repositories that are real projects.
+      // Private repositories never enter the counter or the carousel.
+      const projects = repos
+        .filter(isShown)
+        .sort((a, b) => rank(a) - rank(b)
+          || new Date(b.pushed_at || b.updated_at) - new Date(a.pushed_at || a.updated_at));
+      syncProjectStatCount(projects.length);
 
       if (!projects.length) return;
 
       await Promise.all(projects.map(async repo => {
-        repo.githubLanguages = (await fetchLanguages(repo)).slice(0, 5);
+        const known = Array.isArray(repo.githubLanguages) ? repo.githubLanguages : await fetchLanguages(repo);
+        repo.githubLanguages = known.slice(0, 5);
       }));
 
       grid.innerHTML = projects.map(renderCard).join('');
@@ -252,11 +271,8 @@
       }, { threshold: .1, rootMargin: '0px 0px -60px 0px' });
       cards.forEach(card => revealObserver.observe(card));
 
-      // The static fallback card can still exist elsewhere in the page.
-      replaceLegacySamaarohLinks();
     } catch (error) {
       console.warn('GitHub project sync unavailable; keeping portfolio fallback projects.', error);
-      replaceLegacySamaarohLinks();
     }
   }
 

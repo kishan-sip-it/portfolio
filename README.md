@@ -84,10 +84,15 @@ The project intentionally keeps the architecture simple: the browser loads the s
 
 ```text
 portfolio/
-├── index.html       # Complete portfolio page and UI logic
-├── km-logo.png      # Portfolio favicon / personal logo
-├── assets/          # Visual assets used by the portfolio
-└── README.md        # Project documentation
+├── index.html               # Complete portfolio page and UI logic
+├── github-projects.js       # Renders the project cards from GitHub data
+├── sync-github-projects.js  # Netlify build step: writes github-projects-data.js
+├── kishan.pdf               # Résumé (generated from resume/resume.html)
+├── resume/resume.html       # Résumé source
+├── km-logo.png              # Portfolio favicon / personal logo
+├── assets/og.png            # Link preview image (1200×630)
+├── assets/projects/         # Screenshots of each live demo (<repo>.jpg)
+└── README.md                # Project documentation
 ```
 
 ---
@@ -150,10 +155,12 @@ Typography intentionally uses pixel/terminal-inspired fonts to reinforce the dev
 
 The portfolio links visitors to projects in the GitHub account, including:
 
-- **AIVOA** — AI-assisted pharmaceutical complaint intake and triage
-- **LPFinder / ReuniteFind** — missing-person reporting and discovery platform
-- **Kindling** — lead-management application
-- **Samaaroh** — wedding-planning platform — [Live Demo](https://samaaroh-uron.onrender.com/)
+- **Kindling** — sales desk for small teams — [Live Demo](https://kindling-delta.vercel.app/)
+- **AIVOA** — AI-assisted pharmaceutical complaint intake and triage — [Live Demo](https://aivoa-livid.vercel.app/)
+- **UpTrendifyOS** — AI marketing workspace for agencies — [Live Demo](https://uptrendify-os.vercel.app/)
+- **Aria** — AI technical interview simulator — [Live Demo](https://aria-inter-ai.vercel.app/)
+- **LPFinder / ReuniteFind** — missing-person reporting and discovery platform — [Live Demo](https://lpfinder-flame.vercel.app/)
+- **Samaaroh** — wedding-planning platform — [Live Demo](https://samaaroh.freehosting.dev/)
 - **Wavelength** — frontend signup-wizard experience
 - **TaskFlow** — full-stack task management application
 
@@ -172,6 +179,14 @@ When modifying the project:
 3. Test navigation and interactive effects after UI changes.
 4. Keep external project links current.
 5. Keep `km-logo.png` available at the path used by the favicon declaration.
+
+**Project cards** come from GitHub: each repo's description (first sentence = tagline) and its
+"homepage" link. `github-projects.js` hides forks, the profile repo and this portfolio, puts
+`FEATURED` repos first, and shows a screenshot when `assets/projects/<repo>.jpg` is listed in `SHOTS`.
+
+**Résumé:** edit `resume/resume.html`, serve the folder (`python3 -m http.server`), then print
+`/resume/resume.html` to PDF on US Letter with background graphics on, and save it as `kishan.pdf`.
+It must stay one page.
 
 ---
 
