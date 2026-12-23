@@ -738,6 +738,7 @@ section{position:relative;z-index:2;padding:var(--section-pad-top) var(--section
 .tech-card:hover{border-color:var(--green);transform:translateY(-4px);box-shadow:0 8px 30px rgba(57,255,133,.15);}
 .tech-card:hover::before{top:0;}
 .tech-icon{font-size:clamp(1.2rem,.9rem + 1.2vw,1.8rem);display:block;margin-bottom:.8rem;}
+.tech-icon img{width:1em;height:1em;display:block;margin:0 auto;}
 .tech-name{
   font-family:'Press Start 2P',monospace;font-size:clamp(.32rem,.28rem + .2vw,.4rem);
   color:var(--white);display:block;margin-bottom:.3rem;
@@ -1961,6 +1962,21 @@ if(statsRow)statsObs.observe(statsRow);
     fillEl.style.width = pct + '%';
     pctEl.textContent = Math.floor(pct) + '%';
   }, 220);
+})();
+</script>
+<script>
+/* Tech stack: show Apple-style emoji images on every device; keep the emoji text if an image fails. */
+(function(){
+  var base='https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.1.2/img/apple/64/';
+  document.querySelectorAll('.tech-icon').forEach(function(el){
+    var ch=el.textContent.trim(); if(!ch) return;
+    var cps=Array.from(ch).map(function(c){return c.codePointAt(0).toString(16);});
+    var full=cps.join('-'), bare=cps.filter(function(c){return c!=='fe0f';}).join('-');
+    var img=new Image(); img.alt=ch; img.width=64; img.height=64; img.decoding='async';
+    img.onload=function(){ el.textContent=''; el.appendChild(img); };
+    img.onerror=function(){ if(img.src.indexOf(bare+'.png')===-1 && bare!==full){ img.src=base+bare+'.png'; } };
+    img.src=base+full+'.png';
+  });
 })();
 </script>
 <!-- GitHub project sync: data is generated on each Netlify build -->
