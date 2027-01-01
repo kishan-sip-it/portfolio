@@ -1198,7 +1198,7 @@ footer span{font-family:'Press Start 2P',monospace;font-size:clamp(.28rem,.24rem
     <h1 class="hero-name glitch" data-text="KISHAN MARWADI">KISHAN MARWADI</h1>
     <div class="hero-role">FULL STACK DEVELOPER.<br>ALWAYS LEARNING.</div>
     <p class="hero-desc">
-      Builds complete web applications from database to UI — <strong>Python, PHP, .NET &amp; MySQL</strong> on the backend, <strong>React &amp; JavaScript</strong> on the front. Currently exploring AI-powered systems with <strong>LangGraph &amp; FastAPI</strong>.
+      Builds complete web applications from database to UI — <strong>Python, FastAPI, Node.js &amp; PostgreSQL</strong> on the backend, <strong>React, Next.js &amp; TypeScript</strong> on the front. Now shipping AI-first apps with <strong>LangGraph, RAG &amp; LLM routing</strong>.
     </p>
     <div class="hero-btns">
       <button class="btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">VIEW PROJECTS</button>
@@ -1234,10 +1234,10 @@ footer span{font-family:'Press Start 2P',monospace;font-size:clamp(.28rem,.24rem
         <div><span class="t-prompt">➜ ~</span> <span class="t-cmd">whoami</span></div>
         <div class="t-out">kishan — full stack developer</div>
         <div><span class="t-prompt">➜ ~</span> <span class="t-cmd">cat skills.txt</span></div>
-        <div class="t-out">Python · PHP · Java · C/C++ · C# · SQL</div>
-        <div class="t-out">React · React Native · Tailwind · HTML5/CSS3</div>
-        <div class="t-out">.NET · FastAPI · MySQL · PostgreSQL</div>
-        <div class="t-out">Git · GitHub · Jenkins · REST APIs</div>
+        <div class="t-out">Python · TypeScript · JavaScript · PHP · C# · SQL</div>
+        <div class="t-out">React · Next.js · Tailwind · React Native</div>
+        <div class="t-out">FastAPI · Node.js · .NET · PostgreSQL · MySQL</div>
+        <div class="t-out">LangGraph · RAG · Supabase · Vercel · Git</div>
         <div><span class="t-prompt">➜ ~</span> <span class="t-cmd">./start_day.sh</span></div>
         <div class="t-out" id="typing-line">Building something great...</div>
         <div><span class="t-prompt">➜ ~</span> <span class="t-cursor"></span></div>
@@ -1366,7 +1366,10 @@ footer span{font-family:'Press Start 2P',monospace;font-size:clamp(.28rem,.24rem
         <div class="chip">Java</div>
         <div class="chip">JavaScript</div>
         <div class="chip">C#</div>
+        <div class="chip">TypeScript</div>
         <div class="chip">React</div>
+        <div class="chip">Next.js</div>
+        <div class="chip">Node.js</div>
         <div class="chip">.NET</div>
         <div class="chip">FastAPI</div>
         <div class="chip">MySQL</div>
@@ -1559,21 +1562,44 @@ footer span{font-family:'Press Start 2P',monospace;font-size:clamp(.28rem,.24rem
         <div class="proj-category">MISSING PERSON PLATFORM</div>
         <div class="proj-num">#005</div>
       </div>
-      <div class="proj-name">LPFINDER</div>
+      <div class="proj-name">REUNITEFIND</div>
       <div class="proj-tagline">Report, Search, Reunite</div>
       <p class="proj-desc">
-        Full-stack missing-person reporting platform with Finder/Reporter/Admin roles. Ownership is checked <strong>server-side</strong> against the authenticated user's ID — never trusted from the client — with JWT stored in HTTP-only cookies.
+        Missing-person platform for families and police (repo: LPFinder). Families post a case, anyone can send a sighting without an account, and <strong>police / official accounts</strong> see every case with a full case history. The whole site works in <strong>English, हिन्दी and ગુજરાતી</strong>.
       </p>
       <div class="proj-tags">
         <div class="proj-tag tag-nextjs">Next.js</div>
-        <div class="proj-tag tag-typescript">TypeScript</div>
-        <div class="proj-tag tag-drizzle">Drizzle ORM</div>
         <div class="proj-tag tag-postgresql">PostgreSQL</div>
+        <div class="proj-tag tag-drizzle">Drizzle ORM</div>
+        <div class="proj-tag tag-rbac">RBAC</div>
         <div class="proj-tag tag-jwt">JWT</div>
       </div>
       <div class="proj-links">
         <a href="https://github.com/kishan-sip-it/LPFinder" target="_blank" class="proj-link"><span class="pl-icon">🐙</span>GITHUB</a>
         <a href="https://lpfinder-flame.vercel.app/" target="_blank" class="proj-link live"><span class="pl-icon">🔗</span>LIVE DEMO</a>
+      </div>
+    </div>
+
+    <!-- Project 6 -->
+    <div class="proj-card reveal" style="--proj-color:#a855f7;">
+      <div class="proj-head">
+        <div class="proj-category">AI MARKETING OS</div>
+        <div class="proj-num">#006</div>
+      </div>
+      <div class="proj-name">UPTRENDIFY OS</div>
+      <div class="proj-tagline">Research, Create, Publish</div>
+      <p class="proj-desc">
+        AI marketing workspace for agencies running many brands. Research a brand's website and competitors, then generate, review and publish SEO content. Each agency's data is isolated with <strong>row-level security</strong> in a multi-tenant Supabase schema.
+      </p>
+      <div class="proj-tags">
+        <div class="proj-tag tag-nextjs">Next.js</div>
+        <div class="proj-tag tag-typescript">TypeScript</div>
+        <div class="proj-tag tag-postgresql">PostgreSQL</div>
+        <div class="proj-tag tag-rbac">RLS</div>
+      </div>
+      <div class="proj-links">
+        <a href="https://github.com/kishan-sip-it/uptrendify-os" target="_blank" class="proj-link"><span class="pl-icon">🐙</span>GITHUB</a>
+        <a href="https://uptrendify-os.vercel.app/" target="_blank" class="proj-link live"><span class="pl-icon">🔗</span>LIVE DEMO</a>
       </div>
     </div>
 

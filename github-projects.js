@@ -55,7 +55,7 @@
     taskflow: 'TaskFlow',
     'taskflow-dotnet': 'TaskFlow .NET',
     'product-catelog': 'Product Catalog',
-    lpfinder: 'LPFinder',
+    lpfinder: 'ReuniteFind',
     aivoa: 'AIVOA'
   };
 
