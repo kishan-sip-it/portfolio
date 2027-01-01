@@ -11,7 +11,8 @@
   };
 
   // Not projects: the GitHub profile README and this portfolio itself.
-  const HIDDEN = new Set([OWNER.toLowerCase(), PORTFOLIO_REPO]);
+  // Also hidden: training exercises from the Groovy Web onboarding programme.
+  const HIDDEN = new Set([OWNER.toLowerCase(), PORTFOLIO_REPO, 'taskflow', 'groovy-ai-first-engineer']);
 
   // Strongest work first; everything else follows by last push.
   const FEATURED = ['kindling', 'aivoa', 'uptrendify-os', 'aria_inter_ai', 'lpfinder', 'samaaroh_file'];
